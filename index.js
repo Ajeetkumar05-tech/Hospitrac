@@ -156,6 +156,13 @@ function savePatient(e) {
     resetPatientForm();
     renderPatientsTable();
 }
+function clearPatientError() {
+    const errBox = document.getElementById("patient-error");
+    if (errBox) errBox.classList.add("hidden");
+    ["patient-name", "patient-contact"].forEach(id =>
+        document.getElementById(id).classList.remove("border-rose-500")
+    );
+}
 
 function resetPatientForm() {
     document.getElementById("patient-form").reset();
