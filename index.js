@@ -149,12 +149,37 @@ function savePatient(e) {
     const contact = document.getElementById("patient-contact").value;
     const address = document.getElementById("patient-address").value;
     const history = document.getElementById("patient-history").value;
+const normalize = s => s.replace(/\D/g, "");
 
-    const newId = `P-${Math.floor(100 + Math.random() * 900)}`;
+    // Duplicate check: same name + same contact
+    const duplicate = patients.find(p =>
+        p.name.trim().toLowerCase() === name.toLowerCase() &&
+        normalize(p.contact) === normalize(contact)
+    );
+
+    const errBox = document.getElementById("patient-error");
+
+    if (duplicate) {
+        errBox.textContent = `Rejected: "${duplicate.name}" is contact number se pehle se registered hai (ID: ${duplicate.id}).`;
+        errBox.classList.remove("hidden");
+        document.getElementById("patient-name").classList.add("border-rose-500");
+        document.getElementById("patient-contact").classList.add("border-rose-500");
+        showToast("Duplicate patient - registration rejected", "error");
+        return;
+         }
+
+    clearPatientError();
+
+    let newId;
+    do {
+        newId = `P-${Math.floor(100 + Math.random() * 900)}`;
+    } while (patients.some(p => p.id === newId));
+
     patients.push({ id: newId, name, age, gender, blood, contact, address, history });
     showToast("Patient record created successfully!");
     resetPatientForm();
     renderPatientsTable();
+    
 }
 function clearPatientError() {
     const errBox = document.getElementById("patient-error");
