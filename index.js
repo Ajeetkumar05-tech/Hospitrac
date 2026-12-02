@@ -608,4 +608,6 @@ function renderAnalyticsCharts() {
 window.onload = function() {
     switchPhase(1);
     addRxMedicineRow();
+    document.getElementById("patient-name").addEventListener("input", clearPatientError);
+    document.getElementById("patient-contact").addEventListener("input", clearPatientError);
 };
